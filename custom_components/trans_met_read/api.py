@@ -6,7 +6,6 @@ import logging
 from typing import Any
 
 import aiohttp
-import async_timeout
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,7 +35,7 @@ class TatenergosbytApiClient:
                 "Referer": "https://lkfl.tatenergosbyt.ru/",
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 YaBrowser/26.3.0.0 Safari/537.36",
             }
-            async with async_timeout.timeout(10):
+            async with asyncio.timeout(10):
                 response = await self.session.options(f"{self.base_url}/Login", headers=headers)
                 _LOGGER.debug("Preflight response status: %s", response.status)
                 return True
@@ -52,7 +51,7 @@ class TatenergosbytApiClient:
         await asyncio.sleep(0.1)
 
         try:
-            async with async_timeout.timeout(30):
+            async with asyncio.timeout(30):
                 auth_data = {"login": self.username, "password": self.password}
 
                 credentials = f"{self.username}:{self.password}"
@@ -120,7 +119,7 @@ class TatenergosbytApiClient:
         _LOGGER.debug("Fetching meter readings from %s/CurrentIndication", self.base_url)
 
         try:
-            async with async_timeout.timeout(30):
+            async with asyncio.timeout(30):
                 # Создаем Basic Auth заголовок
                 credentials = f"{self.username}:{self.password}"
                 encoded_credentials = base64.b64encode(credentials.encode("utf-8")).decode("utf-8")
@@ -225,7 +224,7 @@ class TatenergosbytApiClient:
         _LOGGER.debug("Sending indication for GUID %s: value %s", guid, value)
 
         try:
-            async with async_timeout.timeout(30):
+            async with asyncio.timeout(30):
                 # Создаем Basic Auth заголовок
                 credentials = f"{self.username}:{self.password}"
                 encoded_credentials = base64.b64encode(credentials.encode("utf-8")).decode("utf-8")
